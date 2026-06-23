@@ -706,7 +706,6 @@
         "adChannelType",
         "billingEvent",
         "biddingStrategy",
-        "budgetAmount",
         "budgetOrders",
         "countriesOrRegions",
         "countryOrRegionServingStateReasons",
@@ -759,7 +758,6 @@
       "group": "campaigns",
       "fields": [
         "biddingStrategy",
-        "budgetAmount",
         "budgetOrders",
         "countriesOrRegions",
         "dailyBudgetAmount",
