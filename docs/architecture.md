@@ -546,7 +546,8 @@ These are encoded as CLI behavior, not left for users to discover:
 build              # go build -o bin/aads
 install            # go install
 install-git-hooks  # git config core.hooksPath .githooks
-test               # go test ./...
+test               # go test ./... + script tests
+test-scripts       # python3 -m unittest discover -s scripts -p 'test_*.py'
 test-integration   # go test ./cmd -run '^TestIntegration_'
 test-live          # AADS_INTEGRATION_TEST=1 go test ./cmd -run '^TestLive_' -count=1
 lint               # golangci-lint run
@@ -614,7 +615,7 @@ It:
 
 ```go
 var version = "dev"           // overridden by ldflags at build time
-var targetAPIVersion = "5.5"  // derived from docs/apple_ads/openapi-latest.json at build time
+var targetAPIVersion = "5.6"  // derived from docs/apple_ads/openapi-latest.json at build time
 ```
 
 Release builds set `-ldflags "-X main.version=1.0.0 -X main.commit=<sha> -X main.date=<rfc3339> -X main.targetAPIVersion=<openapi-version>"`.

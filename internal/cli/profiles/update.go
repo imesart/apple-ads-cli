@@ -29,7 +29,6 @@ func updateCmd() *ffcli.Command {
 	maxDailyBudget := fs.String("max-daily-budget", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	maxBid := fs.String("max-bid", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	maxCPAGoal := fs.String("max-cpa-goal", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
-	maxBudgetAmount := fs.String("max-budget", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	check := fs.Bool("check", false, "Validate and summarize without writing config")
 	output := shared.BindOutputFlags(fs)
 
@@ -142,15 +141,6 @@ match default_currency. Use 0 or an empty value to disable a limit.`,
 				}
 				p.MaxCPAGoal = parsed
 				summaryFields["maxCpaGoal"] = parsed.String()
-				updated = true
-			}
-			if visited["max-budget"] {
-				parsed, err := parseProfileLimitFlag(*maxBudgetAmount, p.DefaultCurrency)
-				if err != nil {
-					return shared.ValidationErrorf("--max-budget: %v", err)
-				}
-				p.MaxBudgetAmount = parsed
-				summaryFields["maxBudgetAmount"] = parsed.String()
 				updated = true
 			}
 

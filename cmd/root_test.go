@@ -27,9 +27,10 @@ import (
 )
 
 const (
-	testAdamID     = "900001"
-	testCampaignID = "900101"
-	testAdGroupID  = "900201"
+	testAdamID           = "900001"
+	testCampaignID       = "900101"
+	testAdGroupID        = "900201"
+	testTargetAPIVersion = "5.6"
 )
 
 func TestRun_Version(t *testing.T) {
@@ -40,7 +41,7 @@ func TestRun_Version(t *testing.T) {
 	if !strings.Contains(out, "1.0.0-test") {
 		t.Fatalf("version output missing CLI version: %q", out)
 	}
-	if !strings.Contains(out, "Target API: Apple Ads Campaign Management API v5.5") {
+	if !strings.Contains(out, "Target API: Apple Ads Campaign Management API v5.6") {
 		t.Fatalf("version output missing target API: %q", out)
 	}
 }
@@ -53,7 +54,7 @@ func TestRun_VersionCommand_IncludesTargetAPI(t *testing.T) {
 	if !strings.Contains(out, "1.0.0-test") {
 		t.Fatalf("version command output missing CLI version: %q", out)
 	}
-	if !strings.Contains(out, "Target API: Apple Ads Campaign Management API v5.5") {
+	if !strings.Contains(out, "Target API: Apple Ads Campaign Management API v5.6") {
 		t.Fatalf("version command output missing target API: %q", out)
 	}
 }
@@ -98,26 +99,22 @@ func TestRun_Help_CampaignsCreate_NameFlagMentionsTemplates(t *testing.T) {
 	}
 }
 
-func TestRun_Help_BudgetAmountFlagsAreDeprecated(t *testing.T) {
+func TestRun_Help_CampaignBudgetAmountFlagsAreRemoved(t *testing.T) {
 	tests := []struct {
 		name string
 		args []string
-		want string
 	}{
 		{
 			name: "campaigns create",
 			args: []string{"help", "campaigns", "create"},
-			want: "DEPRECATED: Total budget",
 		},
 		{
 			name: "campaigns update",
 			args: []string{"help", "campaigns", "update"},
-			want: "DEPRECATED: Total budget",
 		},
 		{
 			name: "structure import",
 			args: []string{"help", "structure", "import"},
-			want: "DEPRECATED: Override budgetAmount for created campaigns",
 		},
 	}
 	for _, tt := range tests {
@@ -126,8 +123,8 @@ func TestRun_Help_BudgetAmountFlagsAreDeprecated(t *testing.T) {
 			if code != ExitSuccess {
 				t.Fatalf("exit code = %d, want %d; output=%q", code, ExitSuccess, out)
 			}
-			if !strings.Contains(out, tt.want) {
-				t.Fatalf("%s help missing deprecated budget amount wording %q: %q", tt.name, tt.want, out)
+			if strings.Contains(out, "--budget-amount") || strings.Contains(out, "budgetAmount") {
+				t.Fatalf("%s help still exposes campaign budgetAmount: %q", tt.name, out)
 			}
 		})
 	}
@@ -2633,7 +2630,6 @@ func TestRun_ForceAcceptedOnSafetyCheckedSubcommands(t *testing.T) {
 				OrgID:           "123",
 				DefaultCurrency: "USD",
 				MaxDailyBudget:  config.DecimalText("1"),
-				MaxBudgetAmount: config.DecimalText("1"),
 				MaxBid:          config.DecimalText("1"),
 				MaxCPAGoal:      config.DecimalText("1"),
 			})
@@ -2733,7 +2729,7 @@ func captureRun(t *testing.T, args []string, stdin string) (string, int) {
 		os.Stdin = stdinR
 	}
 
-	code := Run(args, "1.0.0-test", "5.5")
+	code := Run(args, "1.0.0-test", testTargetAPIVersion)
 
 	stdoutW.Close()
 	stderrW.Close()

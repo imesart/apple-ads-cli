@@ -19,6 +19,20 @@ DEFAULT_DOCS_URL = "https://developer.apple.com/documentation/apple_ads"
 APPLE_DOCS_HOST = "developer.apple.com"
 APPLE_DOCS_JSON_PREFIX = "https://developer.apple.com/tutorials/data/documentation/"
 DEFAULT_ALLOWED_PREFIX = APPLE_DOCS_JSON_PREFIX + "apple_ads"
+ENDPOINT_TITLE_PREFIXES = (
+    "create",
+    "delete",
+    "find",
+    "get",
+    "search",
+    "update",
+)
+NON_ENDPOINT_SECTION_TITLE_PARTS = (
+    "data type",
+    "object",
+    "request",
+    "response",
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -262,6 +276,59 @@ def extract_api_doc_version(root_doc: dict, allowed: str, verbose: bool = False)
     return version, changelog_url
 
 
+def reference_for_identifier(doc: dict, identifier: str) -> dict | None:
+    references = doc.get("references")
+    if not isinstance(references, dict):
+        return None
+    ref = references.get(identifier)
+    return ref if isinstance(ref, dict) else None
+
+
+def reference_title(doc: dict, identifier: str) -> str:
+    ref = reference_for_identifier(doc, identifier)
+    if not ref:
+        return ""
+    title = ref.get("title")
+    return title if isinstance(title, str) else ""
+
+
+def title_looks_like_endpoint(title: str) -> bool:
+    normalized = title.strip().lower()
+    if not normalized:
+        return False
+    return any(
+        normalized == prefix or normalized.startswith(prefix + " ")
+        for prefix in ENDPOINT_TITLE_PREFIXES
+    )
+
+
+def should_follow_topic_section(doc: dict, section: dict, role: str | None) -> bool:
+    if role != "collectionGroup":
+        return True
+
+    title = section.get("title")
+    normalized_title = title.strip().lower() if isinstance(title, str) else ""
+    if "endpoint" in normalized_title:
+        return True
+    if any(part in normalized_title for part in NON_ENDPOINT_SECTION_TITLE_PARTS):
+        return False
+
+    identifiers = section.get("identifiers")
+    if not isinstance(identifiers, list) or not identifiers:
+        return False
+
+    string_identifiers = [identifier for identifier in identifiers if isinstance(identifier, str)]
+    if not string_identifiers:
+        return False
+
+    endpoint_like_identifiers = [
+        identifier
+        for identifier in string_identifiers
+        if title_looks_like_endpoint(reference_title(doc, identifier))
+    ]
+    return len(endpoint_like_identifiers) == len(string_identifiers)
+
+
 def extract_topic_identifiers(doc: dict) -> list[str]:
     metadata = doc.get("metadata")
     role = metadata.get("role") if isinstance(metadata, dict) else None
@@ -270,8 +337,7 @@ def extract_topic_identifiers(doc: dict) -> list[str]:
     for section in doc.get("topicSections", []):
         if not isinstance(section, dict):
             continue
-        title = section.get("title")
-        if role == "collectionGroup" and isinstance(title, str) and "endpoint" not in title.lower():
+        if not should_follow_topic_section(doc, section, role):
             continue
         raw_identifiers = section.get("identifiers")
         if not isinstance(raw_identifiers, list):
@@ -817,7 +883,7 @@ def normalize_version_label(version: str) -> str:
     if version.startswith("v"):
         version = version[1:]
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+)*", version):
-        raise ValueError(f"invalid api version {version!r}: use a minor version like 5.5")
+        raise ValueError(f"invalid api version {version!r}: use a minor version like 5.6")
     return version
 
 

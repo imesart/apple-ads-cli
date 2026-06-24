@@ -24,7 +24,6 @@ type createCommandInputs struct {
 	MaxDailyBudget          string
 	MaxBid                  string
 	MaxCPAGoal              string
-	MaxBudgetAmount         string
 	ExplicitOrgID           bool
 	ExplicitDefaultCurrency bool
 	ExplicitPrivateKey      bool
@@ -111,9 +110,6 @@ func prepareCreateProfile(ctx context.Context, inputs createCommandInputs) (conf
 	if p.MaxCPAGoal, err = parseProfileLimitFlag(inputs.MaxCPAGoal, p.DefaultCurrency); err != nil {
 		return config.Profile{}, discoveredProfileDefaults{}, shared.ValidationErrorf("--max-cpa-goal: %v", err)
 	}
-	if p.MaxBudgetAmount, err = parseProfileLimitFlag(inputs.MaxBudgetAmount, p.DefaultCurrency); err != nil {
-		return config.Profile{}, discoveredProfileDefaults{}, shared.ValidationErrorf("--max-budget: %v", err)
-	}
 
 	return p, discovered, nil
 }
@@ -158,9 +154,6 @@ func finalizeProfileCreate(cf *config.ConfigFile, profileName string, p config.P
 	}
 	if p.MaxCPAGoal.Enabled() {
 		summaryFields["maxCpaGoal"] = p.MaxCPAGoal.String()
-	}
-	if p.MaxBudgetAmount.Enabled() {
-		summaryFields["maxBudgetAmount"] = p.MaxBudgetAmount.String()
 	}
 
 	body, err := json.Marshal(summaryFields)

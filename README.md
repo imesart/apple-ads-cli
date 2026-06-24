@@ -357,7 +357,7 @@ Useful global flags include:
 
 - `--check` validates and summarizes without sending mutating API requests.
 - Delete commands require `--confirm`.
-- Profile safety limits can cap daily budgets, total budgets, bids, and CPA goals.
+- Profile safety limits can cap daily budgets, bids, and CPA goals.
 - `--force` skips configured safety limit checks.
 
 Set safety limits when creating or updating a profile:
@@ -367,7 +367,6 @@ aads profiles update \
     --name default \
     --default-currency USD \
     --max-daily-budget 1000 \
-    --max-budget 50000 \
     --max-bid 10 \
     --max-cpa-goal 25
 ```

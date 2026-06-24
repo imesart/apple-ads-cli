@@ -16,7 +16,7 @@ NC := \033[0m
 
 .DEFAULT_GOAL := help
 
-.PHONY: help build install install-git-hooks test test-integration test-live lint vet fmt format format-check commands-doc commands-doc-check openapi openapi-check schema-index schema-index-check release-artifacts clean
+.PHONY: help build install install-git-hooks test test-scripts test-integration test-live lint vet fmt format format-check commands-doc commands-doc-check openapi openapi-check schema-index schema-index-check release-artifacts clean
 
 help:
 	@echo ""
@@ -25,7 +25,8 @@ help:
 	@echo "  build         Build the CLI into bin/$(BINARY)"
 	@echo "  install       Install the CLI with go install"
 	@echo "  install-git-hooks  Configure git to use the repo's tracked hooks"
-	@echo "  test          Run the Go test suite"
+	@echo "  test          Run Go and Python script tests"
+	@echo "  test-scripts  Run Python script tests"
 	@echo "  test-integration  Run mocked command-integration coverage in ./cmd"
 	@echo "  test-live     Run live command-integration coverage in ./cmd with AADS_INTEGRATION_TEST=1"
 	@echo "  lint          Run golangci-lint, or fall back to go vet"
@@ -62,6 +63,11 @@ install-git-hooks:
 test:
 	@echo "$(BLUE)Running tests...$(NC)"
 	$(GO) test ./...
+	$(MAKE) test-scripts
+
+test-scripts:
+	@echo "$(BLUE)Running script tests...$(NC)"
+	python3 -m unittest discover -s scripts -p 'test_*.py'
 
 test-integration:
 	@echo "$(BLUE)Running mocked command-integration tests...$(NC)"

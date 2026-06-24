@@ -29,7 +29,7 @@ const (
 	scopeCampaigns         = "campaigns"
 	scopeAdgroups          = "adgroups"
 	pageSize               = 1000
-	structureSchemaURL     = "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.schema.json"
+	structureSchemaURL     = "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.0.1.schema.json"
 )
 
 type structureRoot struct {
@@ -106,7 +106,6 @@ type importFlags struct {
 	adamID                    string
 	dailyBudgetAmount         string
 	countriesOrRegions        string
-	budgetAmount              string
 	targetCpa                 string
 	locInvoiceDetails         string
 	campaignsStatus           string
@@ -192,7 +191,7 @@ var (
 
 	campaignAllowedFields = stringSet(
 		"adamId", "name", "adChannelType", "countriesOrRegions", "billingEvent",
-		"dailyBudgetAmount", "budgetAmount", "targetCpa", "supplySources", "biddingStrategy", "status",
+		"dailyBudgetAmount", "targetCpa", "supplySources", "biddingStrategy", "status",
 		"startTime", "endTime", "locInvoiceDetails",
 	)
 	adgroupAllowedFields = stringSet(
@@ -742,7 +741,7 @@ func omitCampaignField(key string, value any, _ map[string]any) bool {
 		return strings.EqualFold(stringValue(value), "ENABLED")
 	case "startTime":
 		return isEmptyValue(value) || isPastStartTime(value)
-	case "locInvoiceDetails", "budgetAmount", "endTime":
+	case "locInvoiceDetails", "endTime":
 		return isEmptyValue(value)
 	default:
 		return isEmptyValue(value)

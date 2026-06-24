@@ -83,7 +83,6 @@ func importCmd() *ffcli.Command {
 	fs.StringVar(&flags.adamID, "adam-id", "", "Override adamId for created campaigns")
 	fs.StringVar(&flags.dailyBudgetAmount, "daily-budget-amount", "", "Override dailyBudgetAmount for created campaigns")
 	fs.StringVar(&flags.countriesOrRegions, "countries-or-regions", "", "Override countriesOrRegions for created campaigns")
-	fs.StringVar(&flags.budgetAmount, "budget-amount", "", "DEPRECATED: Override budgetAmount for created campaigns")
 	fs.StringVar(&flags.targetCpa, "target-cpa", "", "Override campaign targetCpa")
 	fs.StringVar(&flags.locInvoiceDetails, "loc-invoice-details", "", `Override locInvoiceDetails JSON: inline JSON, @file.json, or @- for stdin`)
 	fs.StringVar(&flags.campaignsStatus, "campaigns-status", "", "Override campaign status")
@@ -213,7 +212,7 @@ func validateScopeFlags(fs *flag.FlagSet, scope string, flags *importFlags) erro
 	}
 	if flagWasSet(fs, "campaigns-from-json") || flagWasSet(fs, "campaigns-name") || flagWasSet(fs, "campaigns-name-pattern") ||
 		flagWasSet(fs, "adam-id") || flagWasSet(fs, "daily-budget-amount") || flagWasSet(fs, "countries-or-regions") ||
-		flagWasSet(fs, "budget-amount") || flagWasSet(fs, "loc-invoice-details") || flagWasSet(fs, "campaigns-status") ||
+		flagWasSet(fs, "loc-invoice-details") || flagWasSet(fs, "campaigns-status") ||
 		flagWasSet(fs, "campaigns-start-time") || flagWasSet(fs, "campaigns-end-time") || flagWasSet(fs, "ad-channel-type") ||
 		flagWasSet(fs, "billing-event") || flagWasSet(fs, "supply-sources") {
 		return shared.ValidationError("campaign creation override flags are not valid for adgroups scope imports")
@@ -404,13 +403,6 @@ func resolveCampaignPayload(ctx context.Context, client *api.Client, cfg *config
 	}
 	if flagValue := strings.TrimSpace(flags.countriesOrRegions); flagValue != "" {
 		payload["countriesOrRegions"] = parseCSVList(flagValue, true)
-	}
-	if flags.budgetAmount != "" {
-		money, err := shared.ParseMoneyFlag(flags.budgetAmount)
-		if err != nil {
-			return nil, err
-		}
-		payload["budgetAmount"] = money
 	}
 	if flags.targetCpa != "" {
 		money, err := shared.ParseMoneyFlag(flags.targetCpa)

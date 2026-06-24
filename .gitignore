@@ -34,3 +34,5 @@ tmp/
 # Misc
 .DS_Store
 *.local.*
+*.local
+*.local/

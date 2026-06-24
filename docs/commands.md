@@ -83,7 +83,7 @@ Filter operators:
 Searchable and filterable fields:
   id, orgId, name, adamId, status, servingStatus, displayStatus,
   adChannelType, supplySources, billingEvent, paymentModel,
-  countriesOrRegions, budgetAmount, dailyBudgetAmount, targetCpa
+  countriesOrRegions, dailyBudgetAmount, targetCpa
 
 Selector JSON keys: conditions, fields, orderBy, pagination.
 
@@ -144,7 +144,6 @@ JSON keys (for --from-json):
   countriesOrRegions  [string]  (required) ISO alpha-2 country codes
   billingEvent        string    TAPS (default) | IMPRESSIONS
   dailyBudgetAmount   Money     (required) Daily budget cap
-  budgetAmount        Money     DEPRECATED: Total (lifetime) budget cap
   targetCpa           Money     Target cost per acquisition (SEARCH only)
   locInvoiceDetails   object    {billingContactEmail, buyerEmail, buyerName,
                                  clientName, orderNumber}
@@ -168,7 +167,6 @@ FLAGS
   -ad-channel-type SEARCH                  SEARCH (default) | DISPLAY
   -adam-id string                          App Store app ID (required)
   -billing-event TAPS                      TAPS (default) | IMPRESSIONS
-  -budget-amount string                    DEPRECATED: Total budget (AMOUNT or "AMOUNT CURRENCY"; bare amount uses default currency)
   -check=false                             Validate and summarize without sending the request
   -countries-or-regions string             Comma-separated country codes (required)
   -daily-budget-amount string              Daily budget (AMOUNT or "AMOUNT CURRENCY"; bare amount uses default currency) (required)
@@ -204,7 +202,6 @@ Shortcut flags can be combined with each other.
 JSON keys (all optional):
   name                string    Campaign name
   status              string    ENABLED | PAUSED
-  budgetAmount        Money     DEPRECATED: Total (lifetime) budget cap
   dailyBudgetAmount   Money     Daily budget cap
   targetCpa           Money     Target cost per acquisition (SEARCH only)
   countriesOrRegions  [string]  ISO alpha-2 country codes
@@ -229,7 +226,6 @@ Examples:
 
 ```
 FLAGS
-  -budget-amount string         DEPRECATED: Total budget (AMOUNT or "AMOUNT CURRENCY"; bare amount uses default currency)
   -campaign-id string           Campaign ID (or - to read IDs from stdin) (required)
   -check=false                  Validate and summarize without sending the request
   -countries-or-regions string  Comma-separated country codes (e.g. US,GB)
@@ -2313,7 +2309,6 @@ FLAGS
   -automated-keywords-opt-in=false     Override automatedKeywordsOptIn to true for all created ad groups
   -bid string                          Override keyword bidAmount; pass "" to clear keyword-level bids
   -billing-event string                Override campaign billingEvent
-  -budget-amount string                DEPRECATED: Override budgetAmount for created campaigns
   -campaign-id string                  Destination campaign ID for adgroups scope
   -campaigns-end-time string           Override campaign endTime
   -campaigns-from-json string          Campaign override JSON: inline JSON, @file.json, or @- for stdin
@@ -2476,7 +2471,6 @@ FLAGS
   -interactive=false           Prompt for missing profile fields in a terminal wizard
   -key-id string               Apple Ads key ID
   -max-bid string              Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
-  -max-budget string           Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -max-cpa-goal string         Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -max-daily-budget string     Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -name string                 Profile name
@@ -2523,7 +2517,6 @@ FLAGS
   -format json                 Output format: json (default when stdout is not a TTY) | table (default for TTY) | yaml | markdown | ids | pipe
   -key-id string               Apple Ads key ID
   -max-bid string              Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
-  -max-budget string           Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -max-cpa-goal string         Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -max-daily-budget string     Safety limit in default currency: "AMOUNT" or "AMOUNT CURRENCY" (0 or empty = disabled)
   -name string                 Profile name (required)

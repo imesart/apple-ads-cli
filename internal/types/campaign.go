@@ -137,7 +137,6 @@ type Campaign struct {
 	CountriesOrRegions                 []string                                                `json:"countriesOrRegions"`
 	CountryOrRegionServingStateReasons map[string][]CampaignCountryOrRegionsServingStateReason `json:"countryOrRegionServingStateReasons,omitempty"`
 	BillingEvent                       CampaignBillingEventType                                `json:"billingEvent"`
-	BudgetAmount                       *Money                                                  `json:"budgetAmount,omitempty"`
 	DailyBudgetAmount                  Money                                                   `json:"dailyBudgetAmount"`
 	TargetCpa                          *Money                                                  `json:"targetCpa,omitempty"`
 	BudgetOrders                       []int64                                                 `json:"budgetOrders,omitempty"`

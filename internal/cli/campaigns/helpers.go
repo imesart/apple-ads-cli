@@ -30,7 +30,7 @@ func readJSONObjectArg(arg string) (map[string]any, error) {
 	return obj, nil
 }
 
-func applyCampaignShortcuts(m map[string]any, status, name, budgetAmt, dailyBudgetAmt, targetCpa, locInvoiceDetails, countries string) error {
+func applyCampaignShortcuts(m map[string]any, status, name, dailyBudgetAmt, targetCpa, locInvoiceDetails, countries string) error {
 	if status != "" {
 		s, err := shared.NormalizeStatus(status, "ENABLED")
 		if err != nil {
@@ -40,13 +40,6 @@ func applyCampaignShortcuts(m map[string]any, status, name, budgetAmt, dailyBudg
 	}
 	if name != "" {
 		m["name"] = name
-	}
-	if budgetAmt != "" {
-		money, err := shared.ParseMoneyFlag(budgetAmt)
-		if err != nil {
-			return err
-		}
-		m["budgetAmount"] = money
 	}
 	if dailyBudgetAmt != "" {
 		money, err := shared.ParseMoneyFlag(dailyBudgetAmt)
@@ -84,6 +77,9 @@ func applyCampaignShortcuts(m map[string]any, status, name, budgetAmt, dailyBudg
 }
 
 func ValidatePayload(ctx context.Context, client *api.Client, body json.RawMessage, campaignID string) error {
+	if err := validateNoCampaignBudgetAmount(body); err != nil {
+		return err
+	}
 	if err := validateCampaignTargetCPA(ctx, client, body, campaignID); err != nil {
 		return err
 	}
@@ -91,6 +87,22 @@ func ValidatePayload(ctx context.Context, client *api.Client, body json.RawMessa
 		return err
 	}
 	return shared.CheckBidLimitJSON(body)
+}
+
+func validateNoCampaignBudgetAmount(body json.RawMessage) error {
+	var payload map[string]any
+	if err := json.Unmarshal(body, &payload); err != nil {
+		return nil
+	}
+	if _, ok := payload["budgetAmount"]; ok {
+		return shared.ValidationError("budgetAmount is no longer supported by Apple Ads API 5.6; use dailyBudgetAmount")
+	}
+	if nested, ok := payload["campaign"].(map[string]any); ok {
+		if _, ok := nested["budgetAmount"]; ok {
+			return shared.ValidationError("budgetAmount is no longer supported by Apple Ads API 5.6; use dailyBudgetAmount")
+		}
+	}
+	return nil
 }
 
 func validateCampaignTargetCPA(ctx context.Context, client *api.Client, body json.RawMessage, campaignID string) error {

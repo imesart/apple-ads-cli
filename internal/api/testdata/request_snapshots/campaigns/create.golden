@@ -9,10 +9,6 @@ X-AP-Context: orgId=12345
   "adChannelType": "SEARCH",
   "adamId": 789,
   "billingEvent": "IMPRESSIONS",
-  "budgetAmount": {
-    "amount": "10",
-    "currency": "USD"
-  },
   "budgetOrders": [
     246,
     135

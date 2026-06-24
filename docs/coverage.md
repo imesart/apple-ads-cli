@@ -19,12 +19,12 @@ All request files live under `internal/api/requests/`.
 | budgetorders | 4 | 4 | | |
 | product-pages | 5 | 5 | | |
 | ad-rejection | 3 | 3 | | |
-| apps | 2 | 2 | 2 | app detail endpoints are implemented but absent from generated docs |
+| apps | 4 | 4 | | |
 | geo | 2 | 2 | | |
 | reports | 7 | 7 | | keyword/searchterm reports handle both scopes |
 | impression-share | 3 | 3 | | |
 | orgs (Apple ACLs) | (not in generated docs) | | 2 | GET /acls, GET /me |
-| **Total** | **69** | **69** | **4** | All documented endpoints are covered. |
+| **Total** | **71** | **71** | **2** | All documented endpoints are covered. |
 
 ## Detailed Coverage
 
@@ -136,17 +136,17 @@ Paths prefixed with `/campaigns/{cId}/adgroups` unless noted.
 | Method | Path | Request File |
 |---|---|---|
 | POST | `/apps/{adamId}/assets/find` | `ad_rejections/find_assets.go` |
-| GET | `/product-page-reasons/{pprId}` | `ad_rejections/get.go` |
+| GET | `/product-page-reasons/{productPageReasonId}` | `ad_rejections/get.go` |
 | POST | `/product-page-reasons/find` | `ad_rejections/find.go` |
 
 ### apps
 
-| Method | Path | Request File | Notes |
-|---|---|---|---|
-| GET | `/search/apps` | `apps/search.go` | |
-| POST | `/apps/{adamId}/eligibilities/find` | `apps/eligibility.go` | |
-| GET | `/apps/{adamId}` | `apps/details.go` | additional; not in generated docs |
-| GET | `/apps/{adamId}/locale-details` | `apps/localized.go` | additional; not in generated docs |
+| Method | Path | Request File |
+|---|---|---|
+| GET | `/search/apps` | `apps/search.go` |
+| POST | `/apps/{adamId}/eligibilities/find` | `apps/eligibility.go` |
+| GET | `/apps/{adamId}` | `apps/details.go` |
+| GET | `/apps/{adamId}/locale-details` | `apps/localized.go` |
 
 ### geo
 

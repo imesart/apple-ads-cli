@@ -26,7 +26,6 @@ func createCmd() *ffcli.Command {
 	maxDailyBudget := fs.String("max-daily-budget", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	maxBid := fs.String("max-bid", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	maxCPAGoal := fs.String("max-cpa-goal", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
-	maxBudgetAmount := fs.String("max-budget", "", "Safety limit in default currency: \"AMOUNT\" or \"AMOUNT CURRENCY\" (0 or empty = disabled)")
 	check := fs.Bool("check", false, "Validate and summarize without writing config")
 	output := shared.BindOutputFlags(fs)
 
@@ -75,7 +74,6 @@ match default_currency. Use 0 or an empty value to disable a limit.`,
 				MaxDailyBudget:          strings.TrimSpace(*maxDailyBudget),
 				MaxBid:                  strings.TrimSpace(*maxBid),
 				MaxCPAGoal:              strings.TrimSpace(*maxCPAGoal),
-				MaxBudgetAmount:         strings.TrimSpace(*maxBudgetAmount),
 				ExplicitOrgID:           strings.TrimSpace(*orgID) != "",
 				ExplicitDefaultCurrency: strings.TrimSpace(*defaultCurrency) != "",
 				ExplicitPrivateKey:      strings.TrimSpace(*privateKeyPath) != "",

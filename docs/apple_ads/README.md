@@ -10,7 +10,7 @@ The official Apple Ads docs URL is the primary reference recorded in the generat
 
 ## Generated files:
 
-- `openapi-v5.5.json`: lightweight OpenAPI document derived from Apple's endpoint docs
+- `openapi-v5.6.json`: lightweight OpenAPI document derived from Apple's endpoint docs
 - `openapi-latest.json`: symlink to the latest generated versioned OpenAPI file
 - `paths.txt`: flattened list of known endpoint patterns
 

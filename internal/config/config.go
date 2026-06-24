@@ -24,10 +24,9 @@ type Profile struct {
 
 	// Safety limits as decimal text in default_currency.
 	// The empty string means disabled.
-	MaxDailyBudget  DecimalText `yaml:"max_daily_budget"`
-	MaxBid          DecimalText `yaml:"max_bid"`
-	MaxCPAGoal      DecimalText `yaml:"max_cpa_goal"`
-	MaxBudgetAmount DecimalText `yaml:"max_budget"`
+	MaxDailyBudget DecimalText `yaml:"max_daily_budget"`
+	MaxBid         DecimalText `yaml:"max_bid"`
+	MaxCPAGoal     DecimalText `yaml:"max_cpa_goal"`
 }
 
 // ConfigFile represents the on-disk YAML structure.
@@ -310,7 +309,6 @@ func hasFlatProfileKeys(raw map[string]any) bool {
 		"max_daily_budget",
 		"max_bid",
 		"max_cpa_goal",
-		"max_budget",
 	} {
 		if _, ok := raw[key]; ok {
 			return true

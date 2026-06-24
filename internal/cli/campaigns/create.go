@@ -23,7 +23,6 @@ func createCmd() *ffcli.Command {
 	nameFlag := fs.String("name", "", "Campaign name (accepts template variables like %(fieldName) or %(FIELD_NAME)) (required)")
 	adamID := fs.String("adam-id", "", "App Store app ID (required)")
 	dailyBudget := fs.String("daily-budget-amount", "", "Daily budget (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency) (required)")
-	budgetAmt := fs.String("budget-amount", "", "DEPRECATED: Total budget (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency)")
 	targetCpa := fs.String("target-cpa", "", "Target CPA (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency); SEARCH only")
 	locInvoiceDetails := fs.String("loc-invoice-details", "", `LOC invoice details JSON: inline JSON, @file.json, or @- for stdin`)
 	countries := fs.String("countries-or-regions", "", "Comma-separated country codes (required)")
@@ -51,7 +50,6 @@ JSON keys (for --from-json):
   countriesOrRegions  [string]  (required) ISO alpha-2 country codes
   billingEvent        string    TAPS (default) | IMPRESSIONS
   dailyBudgetAmount   Money     (required) Daily budget cap
-  budgetAmount        Money     DEPRECATED: Total (lifetime) budget cap
   targetCpa           Money     Target cost per acquisition (SEARCH only)
   locInvoiceDetails   object    {billingContactEmail, buyerEmail, buyerName,
                                  clientName, orderNumber}
@@ -132,13 +130,6 @@ Examples:
 					}
 					m["dailyBudgetAmount"] = daily
 
-					if *budgetAmt != "" {
-						ba, err := shared.ParseMoneyFlag(*budgetAmt)
-						if err != nil {
-							return nil, err
-						}
-						m["budgetAmount"] = ba
-					}
 					if *targetCpa != "" {
 						cpa, err := shared.ParseMoneyFlag(*targetCpa)
 						if err != nil {

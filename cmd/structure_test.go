@@ -48,7 +48,7 @@ func TestStructureExport_Campaigns_NormalizedJSON(t *testing.T) {
 		t.Fatalf("exit code = %d, want %d; output=%q", code, ExitSuccess, out)
 	}
 	for _, want := range []string{
-		`"$schema":"https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.schema.json"`,
+		`"$schema":"https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.0.1.schema.json"`,
 		`"type":"structure"`,
 		`"scope":"campaigns"`,
 		`"campaigns":[{"campaign":{"adamId":900001`,
@@ -554,7 +554,7 @@ func TestStructureExport_Shareable_ExplicitFieldsReincludeOmittedContent(t *test
 
 	out, code := captureRun(t, []string{
 		"structure", "export", "--scope", "campaigns", "--shareable",
-		"--campaigns-fields", "adamId,dailyBudgetAmount,budgetAmount,targetCpa,locInvoiceDetails,budgetOrders,startTime,endTime",
+		"--campaigns-fields", "adamId,dailyBudgetAmount,targetCpa,locInvoiceDetails,budgetOrders,startTime,endTime",
 		"--adgroups-fields", "defaultBidAmount,cpaGoal,startTime,endTime",
 		"--keywords-fields", "text,matchType,bidAmount",
 		"--campaigns-negatives-fields", "text,matchType",
@@ -566,7 +566,6 @@ func TestStructureExport_Shareable_ExplicitFieldsReincludeOmittedContent(t *test
 	for _, want := range []string{
 		`"adamId":900001`,
 		`"dailyBudgetAmount":{"amount":"5","currency":"EUR"}`,
-		`"budgetAmount":{"amount":"100","currency":"EUR"}`,
 		`"targetCpa":{"amount":"7.50","currency":"EUR"}`,
 		`"locInvoiceDetails":{"orderNumber":"PO-123"}`,
 		`"budgetOrders":[11,12]`,

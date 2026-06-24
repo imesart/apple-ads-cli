@@ -2,6 +2,8 @@ DELETE /campaigns/{campaignId}
 DELETE /campaigns/{campaignId}/adgroups/{adgroupId}
 DELETE /campaigns/{campaignId}/adgroups/{adgroupId}/ads/{adId}
 DELETE /campaigns/{campaignId}/adgroups/{adgroupId}/targetingkeywords/{keywordId}
+GET /apps/{adamId}
+GET /apps/{adamId}/locale-details
 GET /apps/{adamId}/product-pages
 GET /apps/{adamId}/product-pages/{productPageId}
 GET /apps/{adamId}/product-pages/{productPageId}/locale-details
@@ -25,10 +27,12 @@ GET /creatives
 GET /creatives/{creativeId}
 GET /custom-reports
 GET /custom-reports/{reportId}
+GET /product-page-reasons/{productPageReasonId}
 GET /search/apps
 GET /search/geo
 POST /adgroups/find
 POST /ads/find
+POST /apps/{adamId}/assets/find
 POST /apps/{adamId}/eligibilities/find
 POST /budgetorders
 POST /campaigns
@@ -49,6 +53,7 @@ POST /campaigns/{campaignId}/negativekeywords/find
 POST /creatives
 POST /creatives/find
 POST /custom-reports
+POST /product-page-reasons/find
 POST /reports/campaigns
 POST /reports/campaigns/{campaignId}/adgroups
 POST /reports/campaigns/{campaignId}/adgroups/{adgroupId}/keywords

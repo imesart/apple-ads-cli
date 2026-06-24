@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.schema.json",
+  "$id": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.0.0.schema.json",
   "title": "aads structure export schema",
   "description": "Schema for JSON documents containing Apple Ads structured data about campaigns, ad groups, keywords, and negative keywords.",
   "oneOf": [
@@ -335,7 +335,7 @@
       "type": "object",
       "properties": {
         "$schema": {
-          "const": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.schema.json"
+          "const": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.0.0.schema.json"
         },
         "schemaVersion": {
           "const": 1
@@ -371,7 +371,7 @@
       "type": "object",
       "properties": {
         "$schema": {
-          "const": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.schema.json"
+          "const": "https://raw.githubusercontent.com/imesart/apple-ads-cli/main/docs/schemas/aads-v1.0.0.schema.json"
         },
         "schemaVersion": {
           "const": 1

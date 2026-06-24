@@ -22,7 +22,6 @@ func updateCmd() *ffcli.Command {
 	shared.BindForceFlag(fs)
 	status := fs.String("status", "", "ENABLED | PAUSED (also 1/0, enable/pause)")
 	name := fs.String("name", "", "Campaign name")
-	budgetAmount := fs.String("budget-amount", "", "DEPRECATED: Total budget (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency)")
 	dailyBudgetAmount := fs.String("daily-budget-amount", "", "Daily budget (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency)")
 	targetCpa := fs.String("target-cpa", "", "Target CPA (AMOUNT or \"AMOUNT CURRENCY\"; bare amount uses default currency); SEARCH only")
 	locInvoiceDetails := fs.String("loc-invoice-details", "", `LOC invoice details JSON: inline JSON, @file.json, or @- for stdin`)
@@ -42,7 +41,6 @@ Shortcut flags can be combined with each other.
 JSON keys (all optional):
   name                string    Campaign name
   status              string    ENABLED | PAUSED
-  budgetAmount        Money     DEPRECATED: Total (lifetime) budget cap
   dailyBudgetAmount   Money     Daily budget cap
   targetCpa           Money     Target cost per acquisition (SEARCH only)
   countriesOrRegions  [string]  ISO alpha-2 country codes
@@ -87,7 +85,7 @@ Examples:
 				ctx, cancel := shared.ContextWithTimeout(ctx)
 				defer cancel()
 
-				hasShortcuts := *status != "" || *name != "" || *budgetAmount != "" || *dailyBudgetAmount != "" || *targetCpa != "" || *locInvoiceDetails != "" || *countriesOrRegions != ""
+				hasShortcuts := *status != "" || *name != "" || *dailyBudgetAmount != "" || *targetCpa != "" || *locInvoiceDetails != "" || *countriesOrRegions != ""
 
 				var body json.RawMessage
 				if *dataFile != "" {
@@ -97,7 +95,7 @@ Examples:
 					}
 				} else if hasShortcuts {
 					update := make(map[string]any)
-					if err := applyCampaignShortcuts(update, *status, *name, *budgetAmount, *dailyBudgetAmount, *targetCpa, *locInvoiceDetails, *countriesOrRegions); err != nil {
+					if err := applyCampaignShortcuts(update, *status, *name, *dailyBudgetAmount, *targetCpa, *locInvoiceDetails, *countriesOrRegions); err != nil {
 						return nil, err
 					}
 					body, err = json.Marshal(update)
@@ -105,7 +103,7 @@ Examples:
 						return nil, fmt.Errorf("update: marshalling body: %w", err)
 					}
 				} else {
-					return nil, shared.UsageError("--from-json or shortcut flags (--status, --name, --budget-amount, --daily-budget-amount, --target-cpa, --loc-invoice-details, --countries-or-regions) required")
+					return nil, shared.UsageError("--from-json or shortcut flags (--status, --name, --daily-budget-amount, --target-cpa, --loc-invoice-details, --countries-or-regions) required")
 				}
 
 				if err := ValidatePayload(ctx, client, body, cid); err != nil {

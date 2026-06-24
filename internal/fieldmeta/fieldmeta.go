@@ -90,7 +90,6 @@ func IsCarriedSynthetic(field string) bool {
 		normalize("appNameShort"),
 		normalize("creativeId"),
 		normalize("campaignName"),
-		normalize("budgetAmount"),
 		normalize("dailyBudgetAmount"),
 		normalize("productPageId"),
 		normalize("adGroupName"),
@@ -114,8 +113,6 @@ func CanonicalSyntheticName(field string) string {
 		return "creativeId"
 	case normalize("campaignName"):
 		return "campaignName"
-	case normalize("budgetAmount"):
-		return "budgetAmount"
 	case normalize("dailyBudgetAmount"):
 		return "dailyBudgetAmount"
 	case normalize("productPageId"):

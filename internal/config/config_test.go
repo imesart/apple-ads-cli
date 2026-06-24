@@ -237,7 +237,6 @@ default_time_of_day: "08:15"
 max_daily_budget: 100.0
 max_bid: 5.50
 max_cpa_goal: 10.0
-max_budget: 50000.0
 `)
 
 	cfg, err := Load("")
@@ -277,9 +276,6 @@ max_budget: 50000.0
 	if cfg.MaxCPAGoal != DecimalText("10") {
 		t.Errorf("MaxCPAGoal = %q, want %q", cfg.MaxCPAGoal, DecimalText("10"))
 	}
-	if cfg.MaxBudgetAmount != DecimalText("50000") {
-		t.Errorf("MaxBudgetAmount = %q, want %q", cfg.MaxBudgetAmount, DecimalText("50000"))
-	}
 }
 
 func TestLoad_FlatConfig_QuotedDecimalStrings(t *testing.T) {
@@ -294,7 +290,6 @@ default_currency: USD
 max_daily_budget: "100.00"
 max_bid: "5.50"
 max_cpa_goal: ""
-max_budget: "50000.00"
 `)
 
 	cfg, err := Load("")
@@ -309,9 +304,6 @@ max_budget: "50000.00"
 	}
 	if cfg.MaxCPAGoal != DecimalText("") {
 		t.Errorf("MaxCPAGoal = %q, want empty", cfg.MaxCPAGoal)
-	}
-	if cfg.MaxBudgetAmount != DecimalText("50000") {
-		t.Errorf("MaxBudgetAmount = %q, want %q", cfg.MaxBudgetAmount, DecimalText("50000"))
 	}
 }
 
@@ -483,7 +475,6 @@ func TestSaveFile_WritesQuotedDecimalStrings(t *testing.T) {
 				MaxDailyBudget:  DecimalText("100"),
 				MaxBid:          DecimalText("5.5"),
 				MaxCPAGoal:      DecimalText(""),
-				MaxBudgetAmount: DecimalText("50000"),
 			},
 		},
 	}
@@ -501,7 +492,6 @@ func TestSaveFile_WritesQuotedDecimalStrings(t *testing.T) {
 		`max_daily_budget: "100"`,
 		`max_bid: "5.5"`,
 		`max_cpa_goal: ""`,
-		`max_budget: "50000"`,
 	} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("config file missing %q:\n%s", want, text)

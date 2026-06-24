@@ -21,7 +21,7 @@ The CLI must work well for both interactive terminal use and machine-readable sc
 ## Target API
 
 - **API**: Apple Ads Campaign Management API
-- **Version**: 5 (current: 5.5, February 2026)
+- **Version**: 5 (current: 5.6, June 2026)
 - **Base URL**: `https://api.searchads.apple.com/api/v5/`
 - **Reference**: https://developer.apple.com/documentation/apple_ads
 
@@ -89,7 +89,6 @@ profiles:
     max_daily_budget: "1000.00"
     max_bid: "10.00"
     max_cpa_goal: ""
-    max_budget: "50000.00"
 
   client-acme:
     client_id: "SEARCHADS.def456-..."
@@ -103,7 +102,6 @@ profiles:
     max_daily_budget: ""
     max_bid: ""
     max_cpa_goal: ""
-    max_budget: ""
 ```
 
 Safety limits in config are stored as decimal strings in `default_currency`.
@@ -294,7 +292,7 @@ aads profiles update       Update an existing profile
 aads profiles delete       Delete a profile
 aads profiles set-default  Set the default profile
 
-aads version               Print the CLI version and target Apple Ads API version (5.5)
+aads version               Print the CLI version and target Apple Ads API version (5.6)
 aads schema                Query embedded API schema information
 aads completion <shell>    Generate shell completion (bash, zsh, fish)
 ```
@@ -382,7 +380,7 @@ Field aliases and carried stdin fields:
 - Compact ad-group spellings like `ADGROUP_ID`, `adgroupId`, and `ADGROUP_NAME` are accepted as input aliases in `--fields`, `--filter`, and `--sort`, but canonical output uses `AD_GROUP_*` / `adGroup*`.
 - Compact creative/product-page spellings like `CREATIVE_ID` and `PRODUCT_PAGE_ID` are accepted as input aliases in `--fields`, `--filter`, and `--sort`.
 - Carried stdin fields are available only when stdin rows provide them and each hop includes them in `--fields`.
-- Supported carried stdin fields are `adamId`, `appName`, `appNameShort`, `creativeId`, `campaignName`, `budgetAmount`, `dailyBudgetAmount`, `productPageId`, `adGroupName`, `defaultBidAmount`, and `cpaGoal`.
+- Supported carried stdin fields are `adamId`, `appName`, `appNameShort`, `creativeId`, `campaignName`, `dailyBudgetAmount`, `productPageId`, `adGroupName`, `defaultBidAmount`, and `cpaGoal`.
 - Real downstream fields win over carried stdin fields with the same name.
 - Raw `--selector` input does not support aliases or carried-field resolution. For selector-based list commands, the CLI may override `selector.pagination` to implement default fetch-all behavior or an explicit `--limit`.
 
@@ -516,7 +514,7 @@ max_daily_budget: "1000.00"
 max_bid: "10.00"
 ```
 
-- `campaigns create` / `campaigns update`: validates `dailyBudgetAmount` and `budgetAmount` against the budget profile limits and `targetCpa` against `max_cpa_goal` (via `CheckBudgetLimitJSON` / `CheckBidLimitJSON`)
+- `campaigns create` / `campaigns update`: validates `dailyBudgetAmount` against the daily budget profile limit and `targetCpa` against `max_cpa_goal` (via `CheckBudgetLimitJSON` / `CheckBidLimitJSON`)
 - `keywords create` / `keywords update`: validates `bidAmount` against `max_bid` (via `CheckBidLimitJSON`)
 - `adgroups create` / `adgroups update`: validates `defaultBidAmount` against `max_bid` (via `CheckBidLimitJSON`)
 - Profile limits are always interpreted in `default_currency`
@@ -532,7 +530,7 @@ All create and update commands support shortcut flags as an alternative to `--fr
 
 | Command | Required flags | Optional flags |
 |---|---|---|
-| `campaigns create` | `--name`, `--adam-id`, `--daily-budget-amount`, `--countries-or-regions` | `--budget-amount` (deprecated), `--target-cpa` (Search only), `--loc-invoice-details`, `--ad-channel-type` (SEARCH), `--supply-sources` (APPSTORE_SEARCH_RESULTS), `--billing-event` (TAPS), `--status`, `--start-time`, `--end-time` |
+| `campaigns create` | `--name`, `--adam-id`, `--daily-budget-amount`, `--countries-or-regions` | `--target-cpa` (Search only), `--loc-invoice-details`, `--ad-channel-type` (SEARCH), `--supply-sources` (APPSTORE_SEARCH_RESULTS), `--billing-event` (TAPS), `--status`, `--start-time`, `--end-time` |
 | `adgroups create` | `--campaign-id`, `--name`, `--default-bid` | `--status`, `--start-time`, `--end-time`, `--automated-keywords-opt-in`, `--cpa-goal` (Search only), `--age`, `--gender`, `--device-class`, `--country-code`, `--admin-area`, `--locality` |
 | `keywords create` | `--campaign-id`, `--adgroup-id`, `--text` | `--match-type` (EXACT), `--bid`, `--status` |
 | `negatives create` | `--campaign-id`, `--text` | `--adgroup-id`, `--match-type` (EXACT), `--status` |
@@ -545,7 +543,7 @@ All create and update commands support shortcut flags as an alternative to `--fr
 
 | Command | ID flags | Shortcut flags |
 |---|---|---|
-| `campaigns update` | `--campaign-id` | `--status`, `--name`, `--budget-amount` (deprecated), `--daily-budget-amount`, `--target-cpa` (Search only), `--loc-invoice-details`, `--countries-or-regions` |
+| `campaigns update` | `--campaign-id` | `--status`, `--name`, `--daily-budget-amount`, `--target-cpa` (Search only), `--loc-invoice-details`, `--countries-or-regions` |
 | `adgroups update` | `--campaign-id`, `--adgroup-id` | `--default-bid`, `--update-inherited-bids` (requires `--default-bid`), `--cpa-goal` (Search only), `--status`, `--name`, `--start-time`, `--end-time`, `--merge` |
 | `keywords update` | `--campaign-id`, `--adgroup-id`, `--keyword-id` | `--bid`, `--status` |
 | `negatives update` | `--campaign-id`, `--keyword-id` | `--adgroup-id`, `--status` |
@@ -596,14 +594,14 @@ All create and update commands support shortcut flags as an alternative to `--fr
 - If no keyword selector/filter flags are provided, all keywords in the selected ad groups are included.
 - Exported JSON root fields are `schemaVersion`, `type`, `scope`, and `creationTime`.
 - Exported structure JSON uses `type: "structure"` and API-style camelCase field names.
-- A formal JSON Schema for structure-export output is published at `docs/schemas/aads-v1.schema.json`.
+- A formal JSON Schema for current structure-export output is published at `docs/schemas/aads-v1.0.1.schema.json`; legacy schemas are published in `docs/schemas/` for older exports.
 - Exported structure JSON includes a top-level `"$schema"` field pointing to the versioned schema URL.
 - `--pretty` pretty-prints the JSON export even when stdout is not a TTY.
 - By default, each entity exports a normalized creation-oriented field set and omits empty/default fields.
 - With `--redact-names`, campaign-name redaction may replace bounded matches of the fetched app name with `%(appName)`, bounded or conservative fuzzy prefix matches of the fetched app short name with `%(appNameShort)`, and exact rendered country-list matches with `%(countriesOrRegions)`. The derived `appNameShort` uses the same separator rules as export-side name redaction.
 - With `--redact-names`, ad group names may replace bounded exact matches of the original campaign name with `%(campaignName)` and apply the same app/app-short-name redaction rules as campaigns, but do not replace countries.
 - `--redact-names` fetches app details from campaign `adamId` and fails the export if the lookup fails.
-- `--no-budgets` may omit `dailyBudgetAmount`, `budgetAmount`, `targetCpa`, `locInvoiceDetails`, and `budgetOrders` on campaigns, `defaultBidAmount` and `cpaGoal` on ad groups, and `bidAmount` on keywords unless explicitly re-requested.
+- `--no-budgets` may omit `dailyBudgetAmount`, `targetCpa`, `locInvoiceDetails`, and `budgetOrders` on campaigns, `defaultBidAmount` and `cpaGoal` on ad groups, and `bidAmount` on keywords unless explicitly re-requested.
 - Normalized campaign export preserves non-default `adChannelType`, `billingEvent`, `supplySources`, and non-empty `biddingStrategy`.
 - Normalized ad group export preserves non-default/non-empty `pricingModel`, `automatedKeywordsOptIn`, `cpaGoal`, `paymentModel`, and `biddingStrategy`.
 - `--campaigns-fields`, `--adgroups-fields`, `--keywords-fields`, `--campaigns-negatives-fields`, and `--adgroups-negatives-fields` change what is exported.
@@ -636,8 +634,8 @@ All create and update commands support shortcut flags as an alternative to `--fr
 - When normalized export omitted create-time defaults, import must restore those defaults before constructing campaign/ad group create requests.
 - `--campaigns-from-json` and `--adgroups-from-json` apply the same override object to every created campaign/ad group of that type.
 - Override JSON flags accept inline JSON, `@file.json`, or `@-` for stdin.
-- `--budget-amount` is a deprecated campaign override flag for structure imports.
 - `--target-cpa` overrides campaign `targetCpa` for structure imports.
+- Imported campaign payloads containing `budgetAmount` are rejected because Apple Ads API 5.6 removed lifetime campaign budgets.
 - Imported campaign `targetCpa` is validated with the same SEARCH-only and `max_cpa_goal` rules used by `campaigns create` and `campaigns update`.
 - Override JSON must not include read-only or relationship fields; those are rejected as invalid input.
 - Imported structure data may include read-only and relationship fields; import ignores those fields before request construction.

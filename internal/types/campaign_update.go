@@ -4,7 +4,6 @@ package types
 type CampaignUpdateProperties struct {
 	Name               *string            `json:"name,omitempty"`
 	Status             *CampaignStatus    `json:"status,omitempty"`
-	BudgetAmount       *Money             `json:"budgetAmount,omitempty"`
 	BudgetOrders       []int64            `json:"budgetOrders,omitempty"`
 	DailyBudgetAmount  *Money             `json:"dailyBudgetAmount,omitempty"`
 	TargetCpa          *Money             `json:"targetCpa,omitempty"`

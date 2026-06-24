@@ -55,15 +55,6 @@ func CheckBudgetLimit(amount *types.Money) error {
 	return checkMoneyLimit(amount, cfg.MaxDailyBudget, cfg.DefaultCurrency, "daily budget")
 }
 
-// CheckBudgetAmountLimit validates a total budget against the configured max.
-func CheckBudgetAmountLimit(amount *types.Money) error {
-	cfg, err := GetConfig()
-	if err != nil {
-		return nil
-	}
-	return checkMoneyLimit(amount, cfg.MaxBudgetAmount, cfg.DefaultCurrency, "budget amount")
-}
-
 // CheckBidLimit validates a bid amount against the configured max.
 func CheckBidLimit(amount *types.Money) error {
 	cfg, err := GetConfig()
@@ -82,21 +73,15 @@ func CheckCPAGoalLimit(amount *types.Money) error {
 	return checkMoneyLimit(amount, cfg.MaxCPAGoal, cfg.DefaultCurrency, "CPA goal")
 }
 
-// CheckBudgetLimitJSON checks a raw JSON body for budget safety limits.
-// Validates dailyBudgetAmount against max_daily_budget and
-// budgetAmount against max_budget.
+// CheckBudgetLimitJSON checks a raw JSON body for daily budget safety limits.
 func CheckBudgetLimitJSON(body json.RawMessage) error {
 	var payload struct {
 		DailyBudgetAmount *types.Money `json:"dailyBudgetAmount"`
-		BudgetAmount      *types.Money `json:"budgetAmount"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
 		return nil // can't parse, skip check
 	}
-	if err := CheckBudgetLimit(payload.DailyBudgetAmount); err != nil {
-		return err
-	}
-	return CheckBudgetAmountLimit(payload.BudgetAmount)
+	return CheckBudgetLimit(payload.DailyBudgetAmount)
 }
 
 // CheckBidLimitJSON checks a raw JSON body for bid and CPA safety limits.

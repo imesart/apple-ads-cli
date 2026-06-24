@@ -15,7 +15,7 @@ func profileRow(name string, isDefault bool, p *config.Profile, showCreds bool) 
 	}
 	row := []string{name, def, p.OrgID, p.DefaultCurrency, p.DefaultTimezone, p.DefaultTimeOfDay,
 		p.MaxDailyBudget.String(), p.MaxBid.String(),
-		p.MaxCPAGoal.String(), p.MaxBudgetAmount.String()}
+		p.MaxCPAGoal.String()}
 	if showCreds {
 		row = append(row, p.ClientID, p.TeamID, p.KeyID, p.PrivateKeyPath)
 	}
@@ -25,7 +25,7 @@ func profileRow(name string, isDefault bool, p *config.Profile, showCreds bool) 
 // profileHeaders returns column headers matching profileRow.
 func profileHeaders(showCreds bool) []string {
 	h := []string{"NAME", "DEFAULT", "ORG_ID", "CURRENCY", "TIMEZONE", "TIME_OF_DAY",
-		"MAX_DAILY_BUDGET", "MAX_BID", "MAX_CPA_GOAL", "MAX_BUDGET_AMOUNT"}
+		"MAX_DAILY_BUDGET", "MAX_BID", "MAX_CPA_GOAL"}
 	if showCreds {
 		h = append(h, "CLIENT_ID", "TEAM_ID", "KEY_ID", "PRIVATE_KEY_PATH")
 	}

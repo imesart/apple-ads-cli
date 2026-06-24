@@ -57,7 +57,7 @@ func pipeColumns(records []map[string]any) []string {
 			delete(seen, key)
 		}
 	}
-	for _, key := range []string{"adamId", "appName", "appNameShort", "creativeId", "campaignName", "budgetAmount", "dailyBudgetAmount", "productPageId", "adGroupName", "defaultBidAmount", "cpaGoal"} {
+	for _, key := range []string{"adamId", "appName", "appNameShort", "creativeId", "campaignName", "dailyBudgetAmount", "productPageId", "adGroupName", "defaultBidAmount", "cpaGoal"} {
 		if _, ok := seen[key]; ok {
 			cols = append(cols, key)
 			delete(seen, key)

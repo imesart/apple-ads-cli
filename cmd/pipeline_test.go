@@ -825,9 +825,9 @@ func TestCampaignsUpdateFlagPayload(t *testing.T) {
 		if campaign["name"] != "Renamed" {
 			t.Fatalf("name = %v, want Renamed", campaign["name"])
 		}
-		budget := campaign["budgetAmount"].(map[string]any)
-		if budget["amount"] != "100" || budget["currency"] != "USD" {
-			t.Fatalf("budgetAmount = %v", budget)
+		dailyBudget := campaign["dailyBudgetAmount"].(map[string]any)
+		if dailyBudget["amount"] != "100" || dailyBudget["currency"] != "USD" {
+			t.Fatalf("dailyBudgetAmount = %v", dailyBudget)
 		}
 		return jsonResponse(`{"data":{"id":123}}`)
 	}))
@@ -839,10 +839,30 @@ func TestCampaignsUpdateFlagPayload(t *testing.T) {
 		"--campaign-id", "123",
 		"--status", "PAUSED",
 		"--name", "Renamed",
-		"--budget-amount", "100",
+		"--daily-budget-amount", "100",
 	}, "")
 	if code != ExitSuccess {
 		t.Fatalf("exit code = %d, want %d; output=%q", code, ExitSuccess, out)
+	}
+}
+
+func TestCampaignsCreateRejectsBudgetAmountJSON(t *testing.T) {
+	client := newTestClient(func(req *http.Request) (*http.Response, error) {
+		t.Fatalf("unexpected API call: %s %s", req.Method, req.URL.Path)
+		return nil, nil
+	})
+	restore := shared.SetClientForTesting(client, &config.Profile{OrgID: "123", DefaultCurrency: "USD"})
+	defer restore()
+
+	out, code := captureRun(t, []string{
+		"campaigns", "create",
+		"--from-json", `{"name":"Legacy","adamId":900001,"dailyBudgetAmount":{"amount":"5","currency":"USD"},"countriesOrRegions":["US"],"budgetAmount":{"amount":"100","currency":"USD"}}`,
+	}, "")
+	if code == ExitSuccess {
+		t.Fatalf("expected failure for budgetAmount JSON; output=%q", out)
+	}
+	if !strings.Contains(out, "budgetAmount is no longer supported") {
+		t.Fatalf("expected budgetAmount rejection, got %q", out)
 	}
 }
 
@@ -2381,7 +2401,7 @@ func TestCampaignsUpdateRequiresCurrencyWhenNoDefault(t *testing.T) {
 	out, code := captureRun(t, []string{
 		"campaigns", "update",
 		"--campaign-id", "123",
-		"--budget-amount", "100",
+		"--daily-budget-amount", "100",
 	}, "")
 	if code == ExitSuccess {
 		t.Fatalf("expected failure for missing currency; output=%q", out)

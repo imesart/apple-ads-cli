@@ -23,13 +23,6 @@ func TestCheckBidLimit_NilAmount(t *testing.T) {
 	}
 }
 
-func TestCheckBudgetAmountLimit_NilAmount(t *testing.T) {
-	err := CheckBudgetAmountLimit(nil)
-	if err != nil {
-		t.Errorf("CheckBudgetAmountLimit(nil) = %v, want nil", err)
-	}
-}
-
 func TestCheckCPAGoalLimit_NilAmount(t *testing.T) {
 	err := CheckCPAGoalLimit(nil)
 	if err != nil {
@@ -57,17 +50,6 @@ func TestCheckBidLimit_WithoutConfig(t *testing.T) {
 	err := CheckBidLimit(amount)
 	if err != nil {
 		t.Errorf("CheckBidLimit without config limit = %v, want nil", err)
-	}
-}
-
-func TestCheckBudgetAmountLimit_WithoutConfig(t *testing.T) {
-	restoreClient := SetClientForTesting(apiPkg.NewClient(nil, "", false), &config.Profile{})
-	defer restoreClient()
-
-	amount := &types.Money{Amount: "100000.00", Currency: "USD"}
-	err := CheckBudgetAmountLimit(amount)
-	if err != nil {
-		t.Errorf("CheckBudgetAmountLimit without config limit = %v, want nil", err)
 	}
 }
 
@@ -175,16 +157,6 @@ func TestCheckMoneyLimit_CaseInsensitiveCurrency(t *testing.T) {
 	err := checkMoneyLimit(amount, config.DecimalText("100"), "USD", "test budget")
 	if err != nil {
 		t.Errorf("checkMoneyLimit with case-different currency = %v, want nil", err)
-	}
-}
-
-func TestCheckBudgetLimitJSON_BudgetAmount(t *testing.T) {
-	// CheckBudgetLimitJSON should also check budgetAmount field
-	body := json.RawMessage(`{"budgetAmount":{"amount":"200.00","currency":"USD"}}`)
-	// Without config, limits are 0, so no error
-	err := CheckBudgetLimitJSON(body)
-	if err != nil {
-		t.Errorf("CheckBudgetLimitJSON without config = %v, want nil", err)
 	}
 }
 

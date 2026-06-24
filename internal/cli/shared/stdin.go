@@ -374,7 +374,7 @@ func deriveStdinContextFromRecord(record map[string]any, stdinFlags []StdinFlag)
 			ctx[key] = raw
 		}
 	}
-	for _, key := range []string{"adamId", "appName", "creativeId", "campaignName", "budgetAmount", "dailyBudgetAmount", "productPageId", "adGroupName", "defaultBidAmount", "cpaGoal"} {
+	for _, key := range []string{"adamId", "appName", "creativeId", "campaignName", "dailyBudgetAmount", "productPageId", "adGroupName", "defaultBidAmount", "cpaGoal"} {
 		if raw, ok := lookupField(record, key); ok {
 			ctx[key] = raw
 		}
@@ -389,9 +389,6 @@ func deriveStdinContextFromRecord(record map[string]any, stdinFlags []StdinFlag)
 	case fieldmeta.EntityCampaign:
 		if raw, ok := lookupField(record, "name"); ok {
 			ctx["campaignName"] = raw
-		}
-		if raw, ok := lookupField(record, "budgetAmount"); ok {
-			ctx["budgetAmount"] = raw
 		}
 		if raw, ok := lookupField(record, "dailyBudgetAmount"); ok {
 			ctx["dailyBudgetAmount"] = raw

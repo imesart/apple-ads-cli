@@ -46,7 +46,7 @@ func isNativeCarriedSortField(kind fieldmeta.EntityKind, field string) bool {
 	switch kind {
 	case fieldmeta.EntityCampaign:
 		switch canonical {
-		case "adamId", "budgetAmount", "dailyBudgetAmount":
+		case "adamId", "dailyBudgetAmount":
 			return true
 		}
 	case fieldmeta.EntityAdGroup:

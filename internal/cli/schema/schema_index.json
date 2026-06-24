@@ -13,10 +13,28 @@
       "description": "Find Ads (org-level)"
     },
     {
+      "method": "GET",
+      "path": "/apps/{adamId}",
+      "group": "apps",
+      "description": "Get App Details"
+    },
+    {
+      "method": "POST",
+      "path": "/apps/{adamId}/assets/find",
+      "group": "ad-rejections",
+      "description": "Find App Assets"
+    },
+    {
       "method": "POST",
       "path": "/apps/{adamId}/eligibilities/find",
       "group": "apps",
       "description": "Find App Eligibility Records"
+    },
+    {
+      "method": "GET",
+      "path": "/apps/{adamId}/locale-details",
+      "group": "apps",
+      "description": "Get Localized App Details"
     },
     {
       "method": "GET",
@@ -338,6 +356,18 @@
     },
     {
       "method": "POST",
+      "path": "/product-page-reasons/find",
+      "group": "ad-rejections",
+      "description": "Find Ad Creative Rejection Reasons"
+    },
+    {
+      "method": "GET",
+      "path": "/product-page-reasons/{productPageReasonId}",
+      "group": "ad-rejections",
+      "description": "Get Ad Creative Rejection Reasons"
+    },
+    {
+      "method": "POST",
       "path": "/reports/campaigns",
       "group": "reports",
       "description": "Get Campaign-Level Reports"
@@ -558,6 +588,30 @@
       ]
     },
     {
+      "name": "AppAsset",
+      "group": "apps",
+      "fields": [
+        "adamId",
+        "appPreviewDevice",
+        "assetGenId",
+        "assetType",
+        "assetURL",
+        "assetVideoUrl",
+        "deleted",
+        "orientation",
+        "sourceHeight",
+        "sourceWidth"
+      ]
+    },
+    {
+      "name": "AppAssetListResponse",
+      "group": "apps",
+      "fields": [
+        "data",
+        "pagination"
+      ]
+    },
+    {
       "name": "AppCategoryCriteria",
       "group": "apps",
       "fields": [
@@ -706,7 +760,6 @@
         "adChannelType",
         "billingEvent",
         "biddingStrategy",
-        "budgetAmount",
         "budgetOrders",
         "countriesOrRegions",
         "countryOrRegionServingStateReasons",
@@ -759,7 +812,6 @@
       "group": "campaigns",
       "fields": [
         "biddingStrategy",
-        "budgetAmount",
         "budgetOrders",
         "countriesOrRegions",
         "dailyBudgetAmount",
@@ -1108,6 +1160,16 @@
       ]
     },
     {
+      "name": "MediaDetailResponse",
+      "group": "common",
+      "fields": []
+    },
+    {
+      "name": "MediaLocaleDetailResponse",
+      "group": "common",
+      "fields": []
+    },
+    {
       "name": "MetaDataObject",
       "group": "common",
       "fields": []
@@ -1233,6 +1295,36 @@
       "fields": [
         "data"
       ]
+    },
+    {
+      "name": "ProductPageReason",
+      "group": "product-pages",
+      "fields": [
+        "adamId",
+        "assetGenId",
+        "comment",
+        "countryOrRegion",
+        "id",
+        "languageCode",
+        "productPageId",
+        "reasonCode",
+        "reasonLevel",
+        "reasonType",
+        "supplySource"
+      ]
+    },
+    {
+      "name": "ProductPageReasonListResponse",
+      "group": "product-pages",
+      "fields": [
+        "data",
+        "pagination"
+      ]
+    },
+    {
+      "name": "ProductPageReasonResponse",
+      "group": "product-pages",
+      "fields": []
     },
     {
       "name": "ReportingDataResponse",

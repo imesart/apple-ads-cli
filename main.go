@@ -11,7 +11,7 @@ var (
 	version          = "dev"
 	commit           = "unknown"
 	date             = "unknown"
-	targetAPIVersion = "5.5"
+	targetAPIVersion = "5.6"
 )
 
 func versionInfoString() string {
